@@ -27,8 +27,9 @@ It also impacts other classes: *epaule_a_pompe* (pump-action) had an accuracy of
 2. Since we had a suspicion that for long guns the algorithm does not properly look at the mechanism and look at other factors (overall style, stock material, etc), we tried to change the dataset so that it understands that for most guns, the center part is the most important for identifying the mechanism.
 Instead of feeding the algorithm with the full picture at training, we changed the data preparation step so that it crops randomly the center part at a random size. This gave much better results.
 
-![Algo trained on Dataset v1 for full pictures](https://user-images.githubusercontent.com/24997639/222476156-94d50acb-0df3-47d3-a560-3de75f622295.jpg)
-![Algo trained on Dataset v1 with cropped center](https://user-images.githubusercontent.com/24997639/222482778-af5c5383-22ea-4f74-8a5c-4cc64cb29c45.jpg)
+Algo trained on Dataset v1 for full pictures            |  Algo trained on Dataset v1 with cropped center
+:-------------------------:|:-------------------------:
+![](https://user-images.githubusercontent.com/24997639/222476156-94d50acb-0df3-47d3-a560-3de75f622295.jpg)  |  ![](https://user-images.githubusercontent.com/24997639/222482778-af5c5383-22ea-4f74-8a5c-4cc64cb29c45.jpg)
 
 
 3. epaule_semi_auto_style_militaire_milieu_20e* (semi-auto long guns military WW2 style) giving still a very poor performance, and being a class very hard even for our team to caracterize precisely, we decided it's for the best to abandon this distinction and merge these images with another class. For the French law, these firearms are most of the time classified in A or B before their barrel can hold a lot of ammunition which can be fired semi-automatically, sometimes automatically. For these reasons we decided to merge them with *semi_auto_style_militaire_autre*, giving a new class name "semi_auto_style_militaire" (semi-auto military style). 
