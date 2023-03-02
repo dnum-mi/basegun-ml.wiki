@@ -1,0 +1,32 @@
+# Dataset v1
+
+Here are the changes v1 has comparatively to v0:
+
+- We manually re-visualized all photos in dataset v0 to check each photo has the correct label.
+- For class/typology bold action *epaule_a_verrou*, we deleted the images where the bold was not visible (often the left profile)
+- We separated former *autre_epaule* in 3 classes : *epaule_semi_auto_style_chasse*, *epaule_semi_auto_style_militaire_militeu_20e*, *semi_auto_style_militaire_autre*➡️  **dataset v1 has 12 classes/typologies, as opposed to 10 for v0**
+- We moved pistolet mitrailleurs from *autre_pistolet* to *semi_auto_style_militaire_autre*
+- We added new images to all classes where we had less than 5000 images.
+- Some classes were renamed : "..._a_percussion_silex" ➡️ "..._a_mecanisme_ancien"
+
+# Training strategy
+
+1. First, we tried using exactly the same config as the algo in prod: EffnetB4, 30 epochs, batch size 256, OneCycleLR 0.005 etc. The result was significantly less performant than the same algorithm trained on dataset v0.
+
+![Confusion matrix for algo trained on Dataset v0](https://user-images.githubusercontent.com/24997639/222476113-6606e142-077b-4d7d-8b0c-ef9300d24b36.jpg)
+![Confusion matrix for algo trained on Dataset v1](https://user-images.githubusercontent.com/24997639/222476156-94d50acb-0df3-47d3-a560-3de75f622295.jpg)
+
+We noticed several things:
+- the overall performance of the algo decreased due to the introduction of new classes which are harder to identify. *epaule_semi_auto_style_chasse* (semi-auto long guns hunting style) and especially *epaule_semi_auto_style_militaire_milieu_20e* (semi-auto long guns military WW2 style) have bad scores which drag the accuracy score down.
+It also impacts other classes: *epaule_a_pompe* (pump-action) had an accuracy of 0.58 with dataset v0, and decreased to 0.55 with v1, because in v1 it gets more confused with the *epaule_semi_auto_style_chasse* which were part of class *autre_epaule* in v0, thus in smaller number when computing accuracy.
+- for former classes which are not confused with the newly added classes, the addition of new images were a large benefit : ancient long guns *epaule_a_mecanisme_ancien raised from 0.57 to 0.81, various pistols *autre_pistolet* from 0.55 to 0.61 .
+- for class bolt-action long guns *epaule_a_verrou*, our meticoulous verification of dataset v0 seemed to have no impact, the performance of the algorithm being pretty much the same between v0 and v1 ➡️ this raises the following hypothesis: probably, the algorithm does not look at the bolt to classify images in this class, and must look at other elements like the barrel shape or the material of the stock. If this hypothesis is true, it is very problematic because it means the algorithm is not reliable for this class.
+
+2. Since we had a suspicion that for long guns the algorithm does not properly look at the mechanism and look at other factors (overall style, stock material, etc), we tried to change the dataset so that it understands that for most guns, the center part is the most important for identifying the mechanism.
+Instead of feeding the algorithm with the full picture at training, we changed the data preparation step so that it crops randomly the center part at a random size. This gave much better results.
+
+![Algo trained on Dataset v1 for full pictures](https://user-images.githubusercontent.com/24997639/222476156-94d50acb-0df3-47d3-a560-3de75f622295.jpg)
+![Algo trained on Dataset v1 with cropped center](https://user-images.githubusercontent.com/24997639/222482778-af5c5383-22ea-4f74-8a5c-4cc64cb29c45.jpg)
+
+
+3. epaule_semi_auto_style_militaire_milieu_20e* (semi-auto long guns military WW2 style) giving still a very poor performance, and being a class very hard even for our team to caracterize precisely, we decided it's for the best to abandon this distinction and merge these images with another class. For the French law, these firearms are most of the time classified in A or B before their barrel can hold a lot of ammunition which can be fired semi-automatically, sometimes automatically. For these reasons we decided to merge them with *semi_auto_style_militaire_autre*, giving a new class name "semi_auto_style_militaire" (semi-auto military style). 
