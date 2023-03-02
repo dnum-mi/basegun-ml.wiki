@@ -13,8 +13,10 @@ Here are the changes v1 has comparatively to v0:
 
 1. First, we tried using exactly the same config as the algo in prod: EffnetB4, 30 epochs, batch size 256, OneCycleLR 0.005 etc. The result was significantly less performant than the same algorithm trained on dataset v0.
 
-![Confusion matrix for algo trained on Dataset v0](https://user-images.githubusercontent.com/24997639/222476113-6606e142-077b-4d7d-8b0c-ef9300d24b36.jpg)
-![Confusion matrix for algo trained on Dataset v1](https://user-images.githubusercontent.com/24997639/222476156-94d50acb-0df3-47d3-a560-3de75f622295.jpg)
+
+Confusion matrix for algo trained on Dataset v0            |  Confusion matrix for algo trained on Dataset v1
+:-------------------------:|:-------------------------:
+![](https://user-images.githubusercontent.com/24997639/222476113-6606e142-077b-4d7d-8b0c-ef9300d24b36.jpg)  |  ![](https://user-images.githubusercontent.com/24997639/222476156-94d50acb-0df3-47d3-a560-3de75f622295.jpg)
 
 We noticed several things:
 - the overall performance of the algo decreased due to the introduction of new classes which are harder to identify. *epaule_semi_auto_style_chasse* (semi-auto long guns hunting style) and especially *epaule_semi_auto_style_militaire_milieu_20e* (semi-auto long guns military WW2 style) have bad scores which drag the accuracy score down.
