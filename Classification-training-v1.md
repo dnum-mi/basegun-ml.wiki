@@ -25,7 +25,13 @@ We noticed several things:
 - for class bolt-action long guns *epaule_a_verrou*, our meticoulous verification of dataset v0 seemed to have no impact, the performance of the algorithm being pretty much the same between v0 and v1 ➡️ this raises the following hypothesis: probably, the algorithm does not look at the bolt to classify images in this class, and must look at other elements like the barrel shape or the material of the stock. If this hypothesis is true, it is very problematic because it means the algorithm is not reliable for this class.
 
 2. Since we had a suspicion that for long guns the algorithm does not properly look at the mechanism and look at other factors (overall style, stock material, etc), we tried to change the dataset so that it understands that for most guns, the center part is the most important for identifying the mechanism.
-Instead of feeding the algorithm with the full picture at training, we changed the data preparation step so that it crops randomly the center part at a random size. This gave much better results.
+Instead of feeding the algorithm with the full picture at training, we changed the data augmentation step so that it crops randomly the center part at a random size.
+<p>
+<img src="https://user-images.githubusercontent.com/24997639/223997656-a92d3ae6-1d18-4e8e-81af-f87ec6a52dbe.png" width="600px" />
+<br/><em>Examples of images after data augmentation. The stock and barrel might be cut, but the main mechanisme is almost always visible.</em>
+</p>
+
+This gave much better results.
 
 Algo trained on Dataset v1 for full pictures            |  Algo trained on Dataset v1 with cropped center
 :-------------------------:|:-------------------------:
