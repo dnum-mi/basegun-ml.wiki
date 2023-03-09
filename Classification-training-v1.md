@@ -27,7 +27,7 @@ We noticed several things:
 2. Since we had a suspicion that for long guns the algorithm does not properly look at the mechanism and look at other factors (overall style, stock material, etc), we tried to change the dataset so that it understands that for most guns, the center part is the most important for identifying the mechanism.
 Instead of feeding the algorithm with the full picture at training, we changed the data augmentation step so that it crops randomly the center part at a random size.
 <p>
-<img src="https://user-images.githubusercontent.com/24997639/223997656-a92d3ae6-1d18-4e8e-81af-f87ec6a52dbe.png" width="600px" />
+<img src="https://user-images.githubusercontent.com/24997639/223997656-a92d3ae6-1d18-4e8e-81af-f87ec6a52dbe.png" width="800px" />
 <br/><em>Examples of images after data augmentation. The stock and barrel might be cut, but the main mechanisme is almost always visible.</em>
 </p>
 
