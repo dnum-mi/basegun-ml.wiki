@@ -27,7 +27,7 @@ We noticed several things:
 2. Since we had a suspicion that for long guns the algorithm does not properly look at the mechanism and look at other factors (overall style, stock material, etc), we tried to change the dataset so that it understands that for most guns, the center part is the most important for identifying the mechanism.
 Instead of feeding the algorithm with the full picture at training, we changed the data augmentation step so that it crops randomly the center part at a random size.
 <p>
-<img src="https://user-images.githubusercontent.com/24997639/223997656-a92d3ae6-1d18-4e8e-81af-f87ec6a52dbe.png" width="800px" />
+<img src="https://user-images.githubusercontent.com/24997639/223997656-a92d3ae6-1d18-4e8e-81af-f87ec6a52dbe.png" width="100%" />
 <br/><em>Examples of images after data augmentation. The stock and barrel might be cut, but the main mechanisme is almost always visible.</em>
 </p>
 
@@ -39,7 +39,7 @@ Algo trained on Dataset v1 for full pictures            |  Algo trained on Datas
 
 Besides, when the algorithm was trained on full images, the scores on the validation set set usually better than on the training set, [which is quite unusual in training a deep neural network](https://stats.stackexchange.com/questions/187335/validation-error-less-than-training-error). Now with the cropped images (dark blue curves) the accuracy for training is closer than before to validation, and inversely for the loss curves. This can be interpreted as a better way to train the model.
 <p>
-<img src="https://user-images.githubusercontent.com/24997639/224283678-9612e218-ad1b-44d1-a13a-670afaa82d7a.png" width="800px" />
+<img src="https://user-images.githubusercontent.com/24997639/224283678-9612e218-ad1b-44d1-a13a-670afaa82d7a.png" width="100%" />
 <br/><em>In orange : algo on trained full images dataset v0, in yellow : algo on trained full images dataset v1, in blue : algo on trained cropped images dataset v1</em>
 </p>
 
