@@ -40,7 +40,7 @@ Algo trained on Dataset v1 for full pictures            |  Algo trained on Datas
 Besides, when the algorithm was trained on full images, the scores on the validation set set usually better than on the training set, [which is quite unusual in training a deep neural network](https://stats.stackexchange.com/questions/187335/validation-error-less-than-training-error). Now with the cropped images (dark blue curves) the accuracy for training is closer than before to validation, and inversely for the loss curves. This can be interpreted as a better way to train the model.
 <p>
 <img src="https://user-images.githubusercontent.com/24997639/224283678-9612e218-ad1b-44d1-a13a-670afaa82d7a.png" width="100%" />
-<br/><em>In orange : algo on trained full images dataset v0, in yellow : algo on trained full images dataset v1, in blue : algo on trained cropped images dataset v1</em>
+<br/><em>In orange : algo trained on full images dataset v0, in yellow : algo trained on full images dataset v1, in dark blue : algo trained on cropped images dataset v1</em>
 </p>
 
 
