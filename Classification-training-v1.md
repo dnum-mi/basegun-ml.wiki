@@ -24,7 +24,15 @@ We noticed several things:
 - for former classes which are not confused with the newly added classes, the addition of new images were a large benefit : ancient long guns *epaule_a_mecanisme_ancien* raised from 0.57 to 0.81, various pistols *autre_pistolet* from 0.55 to 0.61 .
 - for class bolt-action long guns *epaule_a_verrou*, our meticoulous verification of dataset v0 seemed to have no impact, the performance of the algorithm being pretty much the same between v0 and v1 ➡️ this raises the following hypothesis: probably, the algorithm does not look at the bolt to classify images in this class, and must look at other elements like the barrel shape or the material of the stock. If this hypothesis is true, it is very problematic because it means the algorithm is not reliable for this class.
 
-2. Since we had a suspicion that for long guns the algorithm does not properly look at the mechanism and look at other factors (overall style, stock material, etc), we tried to change the dataset so that it understands that for most guns, the center part is the most important for identifying the mechanism.
+2. First we wanted to verify whether the bad statistics were due to the introduction of new classes, or also the introduction of new images for former classes. We completely removed the classes *epaule_semi_auto_style_chasse*, *epaule_semi_auto_style_militaire_militeu_20e*, *semi_auto_style_militaire_autre* (formerly *autre_epaule* in v0) to check if the scores for the other classes would stay the same, increase or decrease compared to v0.
+Confusion matrix for algo trained on Dataset v0            |  Confusion matrix for algo trained on Dataset v1 without autre_epaule
+:-------------------------:|:-------------------------:
+![](https://user-images.githubusercontent.com/24997639/222476113-6606e142-077b-4d7d-8b0c-ef9300d24b36.jpg)  |  ![](https://user-images.githubusercontent.com/24997639/224368948-f6b731b5-df46-4d5e-919d-f9cda287351a.jpg)
+
+/!\ This comparision is not perfect since the best would have been to compare with an algorithm trained en v0 without class *autre_epaule*. For instance the score of *epaule_a_pompe* in left matrix is impacted by the fact that *autre_epaule* can be a source of confusion, while it's not the case for right matrix.
+Still we see all former classes have a far better score in v1 which semms to confirm the hypothesis that the overall decrease of performance is the scission of *autre_epaule* in 3 classes which are hard to distinguish.
+
+3. Since we had a suspicion that for long guns the algorithm does not properly look at the mechanism and look at other factors (overall style, stock material, etc), we tried to change the dataset so that it understands that for most guns, the center part is the most important for identifying the mechanism.
 Instead of feeding the algorithm with the full picture at training, we changed the data augmentation step so that it crops randomly the center part at a random size.
 <p>
 <img src="https://user-images.githubusercontent.com/24997639/223997656-a92d3ae6-1d18-4e8e-81af-f87ec6a52dbe.png" width="100%" />
@@ -42,7 +50,8 @@ Besides, when the algorithm was trained on full images, the scores on the valida
 <img src="https://user-images.githubusercontent.com/24997639/224283678-9612e218-ad1b-44d1-a13a-670afaa82d7a.png" width="100%" />
 <br/><em>In orange : algo trained on full images dataset v0, in yellow : algo trained on full images dataset v1, in dark blue : algo trained on cropped images dataset v1</em>
 </p>
+We tried several variations of the data augmentation step, in the end the best result is **doing a random resize between Nx1.2 and Nx1.5 then do a random crop size N**, where N is the input size of the network. 
 
 
 
-3. *epaule_semi_auto_style_militaire_milieu_20e* (semi-auto long guns military WW2 style) giving still a very poor performance (accuracy of 0.28, not far from random 0.1), and being a class very hard even for our team to caracterize precisely, we decided it's for the best to abandon this distinction and merge these images with another class. For the French law, these firearms are most of the time classified in A or B before their barrel can hold a lot of ammunition which can be fired semi-automatically, sometimes automatically. For these reasons we decided to merge them with *semi_auto_style_militaire_autre*, giving a new class name "semi_auto_style_militaire" (semi-auto military style). 
+4. *epaule_semi_auto_style_militaire_milieu_20e* (semi-auto long guns military WW2 style) giving still a very poor performance (accuracy of 0.28, not far from random 0.1), and being a class very hard even for our team to caracterize precisely, we decided it's for the best to abandon this distinction and merge these images with another class. For the French law, these firearms are most of the time classified in A or B before their barrel can hold a lot of ammunition which can be fired semi-automatically, sometimes automatically. For these reasons we decided to merge them with *semi_auto_style_militaire_autre*, giving a new class name "semi_auto_style_militaire" (semi-auto military style). 
