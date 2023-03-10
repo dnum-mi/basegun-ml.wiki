@@ -37,5 +37,12 @@ Algo trained on Dataset v1 for full pictures            |  Algo trained on Datas
 :-------------------------:|:-------------------------:
 ![](https://user-images.githubusercontent.com/24997639/222476156-94d50acb-0df3-47d3-a560-3de75f622295.jpg)  |  ![](https://user-images.githubusercontent.com/24997639/222482778-af5c5383-22ea-4f74-8a5c-4cc64cb29c45.jpg)
 
+Besides, when the algorithm was trained on full images, the scores on the validation set set usually better than on the training set, [which is quite unusual in training a deep neural network](https://stats.stackexchange.com/questions/187335/validation-error-less-than-training-error). Now with the cropped images (dark blue curves) the accuracy for training is closer than before to validation, and inversely for the loss curves. This can be interpreted as a better way to train the model.
+<p>
+<img src="https://user-images.githubusercontent.com/24997639/224283678-9612e218-ad1b-44d1-a13a-670afaa82d7a.png" width="800px" />
+<br/><em>In orange : algo on trained full images dataset v0, in yellow : algo on trained full images dataset v1, in blue : algo on trained cropped images dataset v1</em>
+</p>
+
+
 
 3. *epaule_semi_auto_style_militaire_milieu_20e* (semi-auto long guns military WW2 style) giving still a very poor performance (accuracy of 0.28, not far from random 0.1), and being a class very hard even for our team to caracterize precisely, we decided it's for the best to abandon this distinction and merge these images with another class. For the French law, these firearms are most of the time classified in A or B before their barrel can hold a lot of ammunition which can be fired semi-automatically, sometimes automatically. For these reasons we decided to merge them with *semi_auto_style_militaire_autre*, giving a new class name "semi_auto_style_militaire" (semi-auto military style). 
