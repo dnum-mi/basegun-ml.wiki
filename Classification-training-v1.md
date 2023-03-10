@@ -25,6 +25,8 @@ We noticed several things:
 - for class bolt-action long guns *epaule_a_verrou*, our meticoulous verification of dataset v0 seemed to have no impact, the performance of the algorithm being pretty much the same between v0 and v1 ➡️ this raises the following hypothesis: probably, the algorithm does not look at the bolt to classify images in this class, and must look at other elements like the barrel shape or the material of the stock. If this hypothesis is true, it is very problematic because it means the algorithm is not reliable for this class.
 
 2. First we wanted to verify whether the bad statistics were due to the introduction of new classes, or also the introduction of new images for former classes. We completely removed the classes *epaule_semi_auto_style_chasse*, *epaule_semi_auto_style_militaire_militeu_20e*, *semi_auto_style_militaire_autre* (formerly *autre_epaule* in v0) to check if the scores for the other classes would stay the same, increase or decrease compared to v0.
+
+
 Algo trained on Dataset v0            |  Algo trained on Dataset v1 w/o autre_epaule
 :-------------------------:|:-------------------------:
 ![](https://user-images.githubusercontent.com/24997639/222476113-6606e142-077b-4d7d-8b0c-ef9300d24b36.jpg)  |  ![](https://user-images.githubusercontent.com/24997639/224368948-f6b731b5-df46-4d5e-919d-f9cda287351a.jpg)
