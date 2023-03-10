@@ -41,6 +41,7 @@ Instead of feeding the algorithm with the full picture at training, we changed t
 
 This gave much better results.
 
+
 Algo trained on Dataset v1 for full pictures            |  Algo trained on Dataset v1 with cropped center
 :-------------------------:|:-------------------------:
 ![](https://user-images.githubusercontent.com/24997639/222476156-94d50acb-0df3-47d3-a560-3de75f622295.jpg)  |  ![](https://user-images.githubusercontent.com/24997639/222482778-af5c5383-22ea-4f74-8a5c-4cc64cb29c45.jpg)
