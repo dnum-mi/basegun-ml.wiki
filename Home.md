@@ -3,6 +3,7 @@ Basegun-ml repo contains all research code based on Machine Learning (ML) used i
 
 # Classification
 The classification algorithm aims at categorizing any firearm in a family representing generally its mechanism. This classification is based on descriptive, objective criteria which are independant from legal classification.
+* [[General research on image classification | Classification-research]]
 * Trainings of March 2022 on Dataset v0
 * [[Trainings of March 2023 on Dataset v1 | Classification-training-v1]]
 
