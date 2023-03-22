@@ -1,12 +1,20 @@
-Welcome to the Basegun-ml wiki!
+Welcome to the Basegun-ml wiki!  
 Basegun-ml repo contains all research code based on Machine Learning (ML) used in [Basegun app](https://github.com/datalab-mi/Basegun), a tool for helping at the identification and legal categorization of firearms in France.
 
 # Classification
 
 ## General explanations
-The classification algorithm aims at categorizing any firearm in a family representing generally its mechanism. This classification is based on descriptive, objective criteria which are independant from legal classification.
+### What is an image classification algorithm ?
+The type of algorithm used in Basegun aims at assigning a category, called **label** or **class**, to **any image it sees**. This category can only be **one in a pre-defined list**, it cannot think of any class outside this scope.
 
-The output of a classification model applied on a image is a array size `number of classes` which contains for each class the probability that this image is of this class = the **confidence score**. For instance if we have 5 classes, the output [0.1, 0.2, 0.5, 0.05, 0.15] means that the algorithm thinks:
+In Basegun's case, it categorizes an image in a list of families representing (generally) firearm mechanismes. This classification is based on descriptive, objective criteria which are independant from legal classification. For more info on this point check the Dataset section.
+
+ℹ️ Due to the way it works, the algorithm will try to **find the fittest firearm for any image**. Even a cat image will be categorized as a kind of firearm ! This is a technical choice we made to have better performance for distinguishing firearms.
+
+This type of algorithm is called [Supervised classification for Computer Vision](https://huggingface.co/tasks/image-classification)
+
+### Confidence score
+The output of a classification model applied to a image is a array size `number of classes` which contains for each class the probability that this image is of this class = the **confidence score**. For instance if we have 5 classes, the output [0.1, 0.2, 0.5, 0.05, 0.15] means that the algorithm thinks:
 * there is 10% chance this image is of class 1
 * there is 20% chance this image is of class 2
 * etc.
