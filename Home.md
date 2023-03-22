@@ -15,6 +15,7 @@ Consequently, in this example we consider the image of probably of class 3, sinc
 In Basegun app, in order to deliver an information easily understandable by the user:
 * we **only return the name and confidence score of the class with the highest score**.
 
+## Our researches
 * [[General research on image classification | Classification-research]]
 * Trainings of March 2022 on Dataset v0
 * [[Trainings of March 2023 on Dataset v1 | Classification-training-v1]]
