@@ -9,6 +9,9 @@ Here are the changes v1 has comparatively to v0:
 - We added new images to all classes where we had less than 5000 images.
 - Some classes were renamed : "..._a_percussion_silex" ➡️ "..._a_mecanisme_ancien"
 
+![image](https://user-images.githubusercontent.com/24997639/226886902-94573631-95a5-47e9-8a49-ae7e06aadec7.png)
+
+
 # Training strategy
 
 1. First, we tried using exactly the same config as the algo in prod: EffnetB4, 30 epochs, batch size 256, OneCycleLR 0.005 etc. The result was significantly less performant than the same algorithm trained on dataset v0.
