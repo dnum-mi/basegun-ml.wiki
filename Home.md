@@ -20,8 +20,11 @@ The output of a classification model applied to a image is a array size `number 
 * etc.
 Consequently, in this example we consider the image of probably of class 3, since it's the class with highest confidence score.
 
-In Basegun app, in order to deliver an information easily understandable by the user:
-* we **only return the name and confidence score of the class with the highest score**.
+In Basegun app, in order to deliver an information easily understandable by the user, we **only return the name and confidence score of the class with the highest score**.
+
+### Dataset
+The dataset is the collection of images used to train the algorithm. Indeed, since we use a supervised type of algorithm, we need to "teach" our algorithm how to recognize the images. For that purpose, we feed it a large (tens of thousands) number of pairs (imae, label) where the label is the real class of the image. After this training we hope that for new images where we don't know the class, the algorithm will be able to guess it on its own.
+[[More details about the dataset for classification | Classification-dataset]]
 
 ## Our researches
 * [[General research on image classification | Classification-research]]
