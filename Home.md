@@ -11,7 +11,7 @@ In Basegun's case, it categorizes an image in a list of families representing (g
 
 ℹ️ Due to the way it works, the algorithm will try to **find the fittest firearm for any image**. Even a cat image will be categorized as a kind of firearm ! This is a technical choice we made to have better performance for distinguishing firearms.
 
-This type of algorithm is called [Supervised classification for Computer Vision](https://huggingface.co/tasks/image-classification)
+This type of algorithm is called [Supervised classification](https://huggingface.co/tasks/image-classification) for Computer Vision (= for images/videos).
 
 ### Confidence score
 The output of a classification model applied to a image is a array size `number of classes` which contains for each class the probability that this image is of this class = the **confidence score**. For instance if we have 5 classes, the output [0.1, 0.2, 0.5, 0.05, 0.15] means that the algorithm thinks:
@@ -23,10 +23,10 @@ Consequently, in this example we consider the image of probably of class 3, sinc
 In Basegun app, in order to deliver an information easily understandable by the user, we **only return the name and confidence score of the class with the highest score**.
 
 ### Dataset
-The dataset is the collection of images used to train the algorithm. Indeed, since we use a supervised type of algorithm, we need to "teach" our algorithm how to recognize the images. For that purpose, we feed it a large (tens of thousands) number of pairs (imae, label) where the label is the real class of the image. After this training we hope that for new images where we don't know the class, the algorithm will be able to guess it on its own.
+The dataset is the collection of images used to train the algorithm. Indeed, since we use a supervised type of algorithm, we need to "teach" our algorithm how to recognize the images. For that purpose, we feed it a large (tens of thousands) number of pairs (image, label) where the label is the real class of the image. After this training we hope that for new images where we don't know the class, the algorithm will be able to guess it on its own.
 [[More details about the dataset for classification | Classification-dataset]]
 
-## Our researches
+## Our works
 * [[General research on image classification | Classification-research]]
 * Trainings of March 2022 on Dataset v0
 * [[Trainings of March 2023 on Dataset v1 | Classification-training-v1]]
