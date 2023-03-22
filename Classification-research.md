@@ -28,7 +28,7 @@
 ### Overcome label noise
 
 - [Image classification with deep learning in the presence of noisy labels: A survey](https://sci-hub.hkvisa.net/https://doi.org/10.1016/j.knosys.2021.106771) → only when about 50% noisy data
-- [Article medium on classification of noisy label data](https://medium.com/swlh/a-survey-of-image-classification-with-deep-learning-in-the-presence-of-noisy-labels- 570d9a44dd40)
+- [Article medium on classification of noisy label data](https://medium.com/swlh/a-survey-of-image-classification-with-deep-learning-in-the-presence-of-noisy-labels-570d9a44dd40)
 - Curriculum learning: start from easy to more complex examples
 - Use 2 types of classifiers
 
