@@ -53,7 +53,15 @@ Besides, when the algorithm was trained on full images, the scores on the valida
 <img src="https://user-images.githubusercontent.com/24997639/224283678-9612e218-ad1b-44d1-a13a-670afaa82d7a.png" width="100%" />
 <br/><em>In orange : algo trained on full images dataset v0, in yellow : algo trained on full images dataset v1, in dark blue : algo trained on cropped images dataset v1</em>
 </p>
+
 We tried several variations of the data augmentation step, in the end the best result is **doing a random resize between Nx1.2 and Nx1.5 then do a random crop size N**, where N is the input size of the network. 
+We tested changing the order of transforms in the data preparation step for training set:
+- resize
+- crop
+- rotation
+- perspective
+- color jitter
+Putting rotation & perspective right after resize decreases the performance. Putting color jitter right after crop does not change the performance. In the end the list above is the order giving the best results
 
 
 
