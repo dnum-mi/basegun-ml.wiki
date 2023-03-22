@@ -21,7 +21,7 @@
     - Change the architecture of EfficientNet to have something lighter with less parameters which makes training much faster
     - During training, use “progressive learning” which consists in gradually increasing the size of the inputs as the epochs progress, while introducing more data augmentation=”regularizarion” (rotations for example) to avoid the overfitting
     - +2% accuracy on ImageNet but no improvement for transfer learning compared to B6 if we keep model <100M...
-- EfficientNetL2: too large (several hundred million parameters, we want several tens max)
+- EfficientNetL2 ➡️ **too large for Basegun** (several hundred million parameters, we want several tens max since we need to be able to run on CPU)
 
 # ML Techniques
 
