@@ -31,18 +31,20 @@
 - [Article medium on classification of noisy label data](https://medium.com/swlh/a-survey-of-image-classification-with-deep-learning-in-the-presence-of-noisy-labels-570d9a44dd40)
 - Curriculum learning: start from easy to more complex examples
 - Use 2 types of classifiers
+➡️ Currently not explored for Basegun, we manually labeled all data
 
 ### Improve the reliability of confidence score
 The output of a classification model applied on a image is a array size `number of classes` which contains for each class the probability that this image is of this class. For instance if we have 5 classes, the output `[0.1, 0.2, 0.5, 0.05, 0.15]` means that the algorithm thinks:
 - there is 10% chance this image is of class 1
 - there is 20% chance this image is of class 2
 - etc.
+
 Consequently, we consider the image of probably of class 3, since it's the class with highest confidence score.
 However, reseach showed that usually the confidence scores of deep neural networks are deceiptful : it's not because a score is of 0.5 that it means that 50% of the time the algorithm would be correct for that image.
 Therefore there is a technique called **callibration** which aims at correcting these scores so that they are more aligned with the statistics they are supposed to represent.
-- [https://arxiv.org/pdf/1706.04599.pdf](https://arxiv.org/pdf/1706.04599.pdf)
-- [https://arxiv.org/abs/2002.09437](https://arxiv.org/abs/2002.09437)
-- [https://arxiv.org/abs/2106.07998](https://arxiv.org/abs/2106.07998)
+- [Base paper](https://arxiv.org/pdf/1706.04599.pdf)
+- [Improvement paper 1](https://arxiv.org/abs/2002.09437)
+- [Improvement paper 2](https://arxiv.org/abs/2106.07998)
 ➡️ When [trying calibration techniques](https://github.com/datalab-mi/Basegun-ml/blob/master/classification/notebooks/calibration.ipynb), results seemed to show that our network was already well-callibrated. It's surprising but we could not detect errors in our code.
 
 ### Improve prediction time
