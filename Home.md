@@ -28,7 +28,7 @@ The dataset is the collection of images used to train the algorithm. Indeed, sin
 
 ## Our works
 * [[General research on image classification | Classification-research]]
-* Trainings of March 2022 on Dataset v0
+* [[Trainings of March 2022 on Dataset v0 | Classification-training-v0]]
 * [[Trainings of March 2023 on Dataset v1 | Classification-training-v1]]
 
 # Measure of firearm's length
