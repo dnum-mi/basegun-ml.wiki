@@ -3,7 +3,7 @@
 Here are the changes v1 has comparatively to v0:
 
 - We manually re-visualized all photos in dataset v0 to check each photo has the correct label.
-- For class/typology bold action *epaule_a_verrou*, we deleted the images where the bold was not visible (often the left profile)
+- For class/typology bolt-action *epaule_a_verrou*, we deleted the images where the bolt was not visible (often the left profile)
 - We separated former *autre_epaule* in 3 classes : *epaule_semi_auto_style_chasse*, *epaule_semi_auto_style_militaire_militeu_20e*, *semi_auto_style_militaire_autre*➡️  **dataset v1 has 12 classes/typologies, as opposed to 10 for v0**
 - We moved pistolet mitrailleurs from *autre_pistolet* to *semi_auto_style_militaire_autre*
 - We added new images to all classes where we had less than 5000 images.
