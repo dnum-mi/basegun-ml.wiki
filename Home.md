@@ -136,7 +136,7 @@ Once the object has been detected, it's simply a matter of calculating the dista
     - [Contour Detection Using OpenCV](https://learnopencv.com/contour-detection-using-opencv-python-c/)
     - [Object Size](https://github.com/snsharma1311/object-size)
 
-### The selected method to address the use case of measuring firearm length is keypoint detection.
+**The selected method to address the use case of measuring firearm length is keypoint detection.**
 
 ## Our works
 * [[General research on keypoint detection | Keypoint-Detection-research]]
