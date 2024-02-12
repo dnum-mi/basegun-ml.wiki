@@ -26,6 +26,7 @@ For bounding box detection, the performance is similar between the Nano and Smal
 
 ## Keypoint Detection Loss
 The keypoint detection loss is based on the OKS metric explained [here](link to OKS). In the case of pose detection, the factor K is well defined for each keypoint.
+
 ![here](assets/KOKS.png)
 
 However, in our case, it is not a common task to determine points on weapons, therefore those coefficients are not defined. In that case, YOLOV8 makes an assumption and defines K=1/(number of keypoints) = 1/4. Compared to the coefficient for pose detection, it is very high, therefore the precision on the keypoint would be low.
