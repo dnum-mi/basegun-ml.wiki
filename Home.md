@@ -30,6 +30,7 @@ The dataset is the collection of images used to train the algorithm. Indeed, sin
 * [[General research on image classification | Classification-research]]
 * [[Trainings of March 2022 on Dataset v0 | Classification-training-v0]]
 * [[Trainings of March 2023 on Dataset v1 | Classification-training-v1]]
+* [[Trainings of January 2024 on Dataset v1 | Classification-training-v2]]
 
 # Measure of firearm's length
 Previous work available [here](https://github.com/datalab-mi/Basegun-measure)
