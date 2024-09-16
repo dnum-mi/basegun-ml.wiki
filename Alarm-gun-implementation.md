@@ -31,7 +31,6 @@ We defined different scopes for the studies and the dataset used. Using the scop
 - 76% recall
 
 We also determined that the performance of the pipeline depends on various factors:
-
-Image-related factors: sharpness, brightness, reflections, type of view
-Gun-related factors: marking type, marking condition, contrast of the marking
+- Image-related factors: sharpness, brightness, reflections, type of view
+- Gun-related factors: marking type, marking condition, contrast of the marking
 
